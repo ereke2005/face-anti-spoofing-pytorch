@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# data and artefacts: never commit datasets or large checkpoints
+data/
+data_raw/
+runs/
+*.pt
+*.pth
+*.zip
+.DS_Store
