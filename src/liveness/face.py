@@ -5,6 +5,8 @@ import cv2
 import numpy as np
 from PIL import Image
 
+import warnings
+
 _CASCADE = None
 
 
@@ -12,6 +14,9 @@ def _cascade() -> cv2.CascadeClassifier:
     global _CASCADE
     if _CASCADE is None:
         _CASCADE = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
+        if _CASCADE.empty():
+            warnings.warn("Haar cascade file not found: no face will be detected. "
+                          "Reinstall opencv-python-headless.")
     return _CASCADE
 
 
@@ -23,7 +28,10 @@ def crop_face(img: Image.Image, margin: float = 0.25):
     """
     rgb = np.asarray(img.convert("RGB"))
     gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
-    faces = _cascade().detectMultiScale(gray, scaleFactor=1.1, minNeighbors=5, minSize=(60, 60))
+    cascade = _cascade()
+    if cascade.empty():
+        return img.convert("RGB"), None
+    faces = cascade.detectMultiScale(gray, scaleFactor=1.1, minNeighbors=5, minSize=(60, 60))
     if len(faces) == 0:
         return img.convert("RGB"), None
     x, y, w, h = max(faces, key=lambda b: b[2] * b[3])

@@ -34,6 +34,16 @@ The code works with any dataset arranged as `data/{train,val,test}/{real,spoof}/
 
 **Important:** split by **subject**, never by frame. Frames of the same person in train and test inflate the results (data leakage). Follow each dataset's official protocol and hold out some training subjects for validation.
 
+### Kaggle "anti-spoofing" dataset (CSV + folders)
+
+A Kaggle dataset named *anti-spoofing* has one CSV (`anti-spoofing.csv`) and the folders `live_selfie`, `live_video`, `cut-out printouts`, `printouts` and `replay`. `live_*` is treated as **real**, the three others as **spoof** (print, cut-out print, screen replay). Check the dataset page for its licence and citation before reuse.
+
+```bash
+python scripts/prepare_kaggle_antispoofing.py --root /kaggle/input/anti-spoofing --output data
+```
+
+The script crops faces, resizes every crop to the same size, and splits **by person** (the id before `--` in the file names), so no person appears in two splits. A random frame-level split would put near-identical frames of the same video in train and test and report overestimated scores. Use `--exclude-selfies` to run an ablation where the real class also comes only from video frames, which removes a possible "photo vs video frame" shortcut. A ready-to-run Kaggle notebook is in `notebooks/kaggle_train.ipynb`.
+
 ### Data preparation (video datasets)
 
 ```bash
@@ -111,7 +121,7 @@ Add the figures from `runs/<exp>/` (`roc_test.png`, `scores_test.png`, `confusio
 - **Scope:** print and replay attacks only. 3D masks, deepfake injection into the camera feed and adversarial patches are not covered.
 - **Single-frame model:** no temporal information (blinking, motion, rPPG). Aggregating scores over several frames is an easy improvement.
 - **Not production software.** It is a research and learning project, not a certified security component.
-- **Privacy:** face images are biometric data. Respect each dataset's licence and never commit data or checkpoints to the repository.
+- **Privacy:** face images are biometric data. Respect each dataset's licence, never commit data or checkpoints to the repository, and clear notebook outputs that display faces before publishing (keep only metrics and plots).
 
 ## Roadmap
 
