@@ -46,7 +46,7 @@ Frames are sampled, faces are detected (OpenCV Haar cascade) and cropped with a 
 ## Quickstart
 
 ```bash
-git clone https://github.com/<your-username>/face-anti-spoofing-pytorch.git
+git clone https://github.com/ereke2005/face-anti-spoofing-pytorch.git
 cd face-anti-spoofing-pytorch
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
